@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff2f6">
+<title>Мадина, особенное приглашение ❤️</title>
+<style>
+:root{--pink:#e98da9;--deep:#9e4967;--ink:#633d4b;--soft:#fff2f6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 10%,transparent 35%),linear-gradient(135deg,#fff8fa,#f9dce6 55%,#fff4f7);overflow-x:hidden}
+.floaters span{position:fixed;bottom:-40px;opacity:.5;pointer-events:none;animation:rise linear infinite;font-size:20px}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.wrap{width:min(92%,560px);margin:34px auto;padding:20px 0 50px}
+.card{position:relative;background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 60px #b96f8726;border-radius:28px;padding:30px 24px;text-align:center;backdrop-filter:blur(8px)}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif;color:#bd7890}
+h1{font-size:clamp(32px,8vw,48px);font-weight:normal;margin:12px 0;color:#a84f70}
+p{line-height:1.65}
+.sub{font-size:17px}
+.rose{font-size:38px;margin:8px}
+button,.choice{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#e99ab2,#c96d8c);color:white;font-size:16px;cursor:pointer;box-shadow:0 8px 20px #c66b8c35}
+button.secondary{background:#fff;color:#a84f70;border:1px solid #efc4d2;box-shadow:none}
+button:active{transform:scale(.98)}
+.hidden{display:none}
+.envelope{font-size:72px;animation:bob 2s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-9px)}}
+form{text-align:left;margin-top:20px}
+label{display:block;font:14px Arial,sans-serif;margin:18px 0 8px;color:#8c5368}
+select,input,textarea{width:100%;padding:13px 14px;border:1px solid #efc6d3;border-radius:14px;background:#fffafb;color:#633d4b;font-size:16px;outline:none}
+textarea{resize:vertical;min-height:75px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.note{font:12px Arial,sans-serif;color:#a77b8b;margin-top:18px}
+.success{font-size:26px;color:#a84f70}
+.heart{color:#d77c9a}
+@media(max-width:420px){.card{padding:25px 18px}.wrap{margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="floaters" aria-hidden="true" id="floaters"></div>
+<main class="wrap">
+<section class="card" id="intro">
+  <div class="eyebrow">маленький сюрприз для тебя</div>
+  <div class="rose">🌷</div>
+  <h1>Мадина, привет!</h1>
+  <p class="sub">У меня для тебя есть кое-что особенное…</p>
+  <div class="envelope" id="open" role="button" tabindex="0" aria-label="Открыть письмо">💌</div>
+  <p>Нажми на конверт, чтобы открыть письмо</p>
+  <button id="openBtn">Открыть письмо ❤️</button>
+  <div class="note">Сделано с теплом и нежностью</div>
+</section>
+
+<section class="card hidden" id="invite">
+  <div class="eyebrow">только для тебя</div>
+  <div class="rose">💗</div>
+  <h1>Одно маленькое предложение</h1>
+  <p class="sub">Мадина, ты согласишься провести со мной один особенный вечер?</p>
+  <form id="answers">
+    <label>1. Ты пойдёшь со мной на свидание?</label>
+    <select name="answer" required>
+      <option value="" disabled selected>Выбери ответ</option>
+      <option>Да, с удовольствием! ❤️</option>
+      <option>Конечно! 🥰</option>
+      <option>Мне нужно подумать 🙈</option>
+      <option>К сожалению, нет</option>
+    </select>
+
+    <label>2. Какой день тебе удобен?</label>
+    <select name="date" required>
+      <option value="" disabled selected>Выбери день</option>
+      <option>Сегодня</option><option>Завтра</option><option>На этих выходных</option>
+      <option>В другой день — договоримся</option>
+    </select>
+
+    <label>3. Куда тебе хотелось бы сходить?</label>
+    <select name="place" required>
+      <option value="" disabled selected>Выбери место</option>
+      <option>Уютное кафе ☕</option><option>Ресторан 🍓</option>
+      <option>Прогулка в красивом месте 🌙</option><option>Кино 🎬</option>
+      <option>Сюрприз — доверюсь тебе 🎁</option>
+    </select>
+
+    <label>4. Во сколько встретимся?</label>
+    <select name="time" required>
+      <option value="" disabled selected>Выбери время</option>
+      <option>Днём</option><option>После 17:00</option><option>После 19:00</option>
+      <option>Выберем вместе</option>
+    </select>
+
+    <label>Хочешь что-нибудь мне сказать? (необязательно)</label>
+    <textarea name="note" maxlength="500" placeholder="Напиши здесь…"></textarea>
+    <div class="actions"><button type="submit" id="send">Отправить ответы 💌</button></div>
+  </form>
+  <div class="note">Твои ответы будут отправлены автору приглашения.</div>
+</section>
+
+<section class="card hidden" id="done">
+  <div class="rose">🌸</div>
+  <div class="success">Спасибо за ответ, Мадина!</div>
+  <p class="sub">Какой бы ни был твой ответ, я рад, что ты открыла это приглашение. ❤️</p>
+  <div class="heart">С теплом для тебя ♡</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=['♡','♥','✿','🌸'][i%4];s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';$('floaters').appendChild(s)}
+function openLetter(){$('intro').classList.add('hidden');$('invite').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+$('open').addEventListener('click',openLetter);$('openBtn').addEventListener('click',openLetter);
+$('open').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+$('answers').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('send');btn.disabled=true;btn.textContent='Отправляем…';
+ const data=Object.fromEntries(new FormData(e.target).entries());
+ try{
+  const r=await fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const result=await r.json();if(!r.ok||!result.ok)throw new Error(result.error||'Не удалось отправить ответ');
+  $('invite').classList.add('hidden');$('done').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+ }catch(err){alert(err.message+' Пожалуйста, попробуй ещё раз.');btn.disabled=false;btn.textContent='Отправить ответы 💌'}
+});
+</script>
+</body>
+</html>
